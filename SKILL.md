@@ -1,6 +1,6 @@
 ---
 name: de-ai
-version: 1.3.0
+version: 1.4.0
 display_name: DE-AI 去AI味总入口（de-ai）
 display_name_en: DE-AI Router
 description_zh: 对任意 Agent 说一句"去AI味"，自动跑完标记、一次重写（文风注入）、双道门禁（slop-gauge 机械量化与 stop-slop 五维评分）的完整流水线，机械分低于 55 或五维低于 35/50 自动打回重改。一行命令安装，内置 MIT 核心包兜底，子技能按 registry.json 自动补齐。
@@ -84,7 +84,7 @@ Unix:          curl -fsSL https://raw.githubusercontent.com/Chendestiny/de-ai-sk
 
 0. **源头（可选，动笔前）**：提示词先过 de-ai-prompt-enhancer；同时要求用户喂真实素材（数字、案例、出处）。空心稿靠后端工序救不回来
 1. **标记**：通读原文，按主技能的模式清单逐项标出 AI 痕迹（不急着逐句改）。检测类子技能（如未来就位的 chatgpt-comparison-detection）只做定位参考，不当判据
-2. **一次重写**：主技能按处理流程整段重写，围绕段落主旨重述，而不是对标记过的短语逐个打补丁。文风插槽若命中（见第二步），作为"作者样本"注入本次重写——规则与文风同一刀，避免两个改写器串行互相拆台
+2. **一次重写**：主技能按处理流程整段重写，围绕段落主旨重述，而不是对标记过的短语逐个打补丁。文风插槽若命中（见第二步），作为"作者样本"注入本次重写——规则与文风同一刀，避免两个改写器串行互相拆台。**改完自查是否被改成了另一种"舞台腔"**：把普通句子改成戏剧化短句、加一堆碎句、硬造抖机灵结尾，都是过度矫形，出现就改回
 3. **质检门禁（双道）**：先跑机械量化，读数据变化行（AI词密度/标点/句长CV/总分）。脚本按安装目录的**绝对路径**调用——`~` 在 Windows/PowerShell 下不展开，写成 `~/...` 会让 python 报 "can't open file"：
    - PowerShell：`python "$env:USERPROFILE\.agents\skills\slop-gauge\scripts\slop_gauge.py" --diff 原文.md 改后.md --profile generic`
    - bash/zsh：`python ~/.agents/skills/slop-gauge/scripts/slop_gauge.py --diff 原文.md 改后.md --profile generic`
@@ -104,6 +104,7 @@ Unix:          curl -fsSL https://raw.githubusercontent.com/Chendestiny/de-ai-sk
 4. **stop-slop 只做质检**：其 Core Rules 与主技能冲突时，以主技能为准；Quick Checks 和评分表永远执行
 5. **个性注入看场合**：博客/随笔/观点文注入个性；技术文档/法律/参考类保持中性
 6. **替代改写技能不并行**：human-writing / qu-ai-wei / shuorenhua 是换路线时的整体替代（一次只用一个），不得与 humanizer-zh-plus 串行叠加
+7. **直接引语原样照抄**：引号/书名号内的原文、专有名词与正在被讨论的短语一字不动，任何模式匹配都不进引语内部
 
 ## 附录：点名替代技能（默认不启用）
 
@@ -116,6 +117,14 @@ Unix:          curl -fsSL https://raw.githubusercontent.com/Chendestiny/de-ai-sk
 | `human-writing` | 创作向活人感写作（先清点材料再写），不是改稿主刀；用户要"从头写"而非改稿时 |
 
 ## 输出格式
+
+**输出模式（按用户话术选，默认"给全文"）**：
+
+| 用户说 | 交付什么 |
+|---|---|
+| 默认 / "直接改好给我" | 重写后全文（改文件时改动清单 + 落盘路径）+ 本表其余项 |
+| "给我看改了什么" / 只要差异 | 只给改动对照（前→后），不重贴全文 |
+| "只看问题别改" / "审一下" | 只标问题与原因，不动文件、不产出改写稿 |
 
 1. **重写后全文**（改文件时为改动清单 + 落盘路径）
 2. **修改点摘要**：按模式归类，一行一条（如：删"此外"×3（AI高频词）；三段式改两项×2）

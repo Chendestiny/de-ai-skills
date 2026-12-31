@@ -50,7 +50,7 @@ npx skills add Chendestiny/de-ai-skills
 |---|---|---|---|
 | humanizer-zh-plus | 中文主改写·plus（24 类基座 + 中文原生套路 + 场景档 + 广告法）｜**自研扩展** | [Chendestiny/humanizer-zh-plus](https://github.com/Chendestiny/humanizer-zh-plus) | 必装 |
 | humanizer-zh | 中文改写基座（plus 缺失时的降级位；2026-09-23 结构重写版） | [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) | 必装 |
-| humanizer | 英文主改写（v5.0.2，26 模式分 A–F 六组） | [blader/humanizer](https://github.com/blader/humanizer) | 必装 |
+| humanizer | 英文主改写（v5.0.2，26 模式分 A–F 六组，输出模式三选一） | [blader/humanizer](https://github.com/blader/humanizer) | 必装 |
 | stop-slop | 质检评分门禁 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | 必装 |
 | slop-gauge | 双道门禁机械量表（确定性量化 + diff）｜**自研扩展** | [Chendestiny/slop-gauge](https://github.com/Chendestiny/slop-gauge) | 必装 |
 | nuwa-skill | 文风蒸馏（作者样本） | [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill) | 可选 |
@@ -69,6 +69,7 @@ npx skills add Chendestiny/de-ai-skills
 4. **写读分离**：改写技能不给自己打分，质检永远由 stop-slop 独立执行
 5. **作者样本优先**：nuwa 蒸馏的用户文风覆盖默认禁令（防止两个改写器互相拆台——一次重写带双参数，不串行两刀）
 6. **装上没有不算数**：agent 只认 SKILL.md 的 frontmatter，不认磁盘。安装器对每个落地副本校验（name 合法、description 在位、YAML 能解析），新拷入的能修就 `[fix]`，用户已有文件只报 `[warn]` 并列进 `LOAD-RISK`
+7. **改完自查过度矫形**：一次重写不能把平实句子改成戏剧化碎句或抖机灵结尾（另一种"舞台腔"）；改不动就保留原样，宁缺毋滥
 
 ## 许可证
 
