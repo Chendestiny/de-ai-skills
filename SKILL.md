@@ -27,9 +27,7 @@ description: 去AI味总入口（路由与组合器）。当用户说"给XX文�
 | taste-skill | design-taste-frontend | 可缺：UI 任务提示安装或用户自选 |
 | de-ai-prompt-enhancer | — | 可缺：跳过源头预防 |
 | chatgpt-comparison-detection | — | deferred，暂不安装不路由 |
-| human-writing | — | 可缺：创作向替代，不路由 |
-| qu-ai-wei | — | 可缺：中文改写替代路线（结构级重排） |
-| shuorenhua | — | 可缺：中文改写替代路线（场景×强度分级） |
+| human-writing / qu-ai-wei / shuorenhua | — | 可缺：**仅用户点名时**加载（见附录），默认不路由不参与 |
 
 缺失时引导执行本项目安装器（或直接代跑）：
 
@@ -62,10 +60,8 @@ Unix:          curl -fsSL https://raw.githubusercontent.com/Chendestiny/de-ai-sk
 | 网页/落地页/UI"去AI味" | `taste-skill`（本地可能叫 design-taste-frontend，同一个） |
 | 还没动笔，要生成初稿 | `de-ai-prompt-enhancer` 先过提示词（源头预防） |
 | 代码注释/commit message | `humanizer`（其 Embedded mode：只返回最终文本） |
-| 要的是"活人感/从头写"而不是改稿 | `human-writing`（先清点材料再写，创作向；不是改稿主刀） |
-| 中文主刀不满意/换一条路线 | `qu-ai-wei`（结构级重组，带优先级树）或 `shuorenhua`（场景×强度，技术文档更保守）——二选一，不与我们主刀串行同跑 |
 
-判定依据是文章主要语言，不是用户提问用的语言。
+判定依据是文章主要语言，不是用户提问用的语言。**默认永远走这张表**；替代技能只在用户点名时加载（见附录），不要主动把选项抛给用户。路由里不出现"二选一"。
 
 **场景轴（体裁，与语言路由正交）——决定 metrics 档案与写作侧豁免：**
 
@@ -108,6 +104,16 @@ Unix:          curl -fsSL https://raw.githubusercontent.com/Chendestiny/de-ai-sk
 4. **stop-slop 只做质检**：其 Core Rules 与主技能冲突时，以主技能为准；Quick Checks 和评分表永远执行
 5. **个性注入看场合**：博客/随笔/观点文注入个性；技术文档/法律/参考类保持中性
 6. **替代改写技能不并行**：human-writing / qu-ai-wei / shuorenhua 是换路线时的整体替代（一次只用一个），不得与 humanizer-zh-plus 串行叠加
+
+## 附录：点名替代技能（默认不启用）
+
+默认路径永远走第二步主路由。下列三个只在**用户点名**（"用 qu-ai-wei 改" / "用说人话" / "用 human-writing 写"）时加载，作为该次改写的整体替代，**一次只用一个，不与人主刀串行**。默认不主动推荐、不在路由里二选一展示。
+
+| 技能 | 用户点名时的用法 |
+|---|---|
+| `qu-ai-wei` | 结构级重组，带优先级树（不发明事实 > 真人停手 > 语体降级保护 > 过度消毒反制）；用户嫌主刀只改字词、要动结构时 |
+| `shuorenhua` | 场景×强度分级（chat/status/docs/public-writing），技术文档更保守；用户要更克制、不越界的改法时 |
+| `human-writing` | 创作向活人感写作（先清点材料再写），不是改稿主刀；用户要"从头写"而非改稿时 |
 
 ## 输出格式
 

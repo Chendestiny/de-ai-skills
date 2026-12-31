@@ -57,9 +57,7 @@ npx skills add Chendestiny/de-ai-skills
 | taste-skill | UI/前端反 slop | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 可选（别名 design-taste-frontend 视为已装） |
 | de-ai-prompt-enhancer | 源头预防（提示词端） | [gitliuyun/De-AI-Prompt-Enhancer-Writer-Booster-SKILL](https://github.com/gitliuyun/De-AI-Prompt-Enhancer-Writer-Booster-SKILL) | 可选 |
 | chatgpt-comparison-detection | 改前定位参考 | [Hello-SimpleAI/chatgpt-comparison-detection](https://github.com/Hello-SimpleAI/chatgpt-comparison-detection) | 占位延后（上游为学术代码仓，无 SKILL.md） |
-| human-writing | 中文活人感写作（创作向，材料前置） | [KKKKhazix/human-writing](https://github.com/KKKKhazix/human-writing) | 可选（替代路线，不并行） |
-| qu-ai-wei | 中文改写到结构级（优先级树 + 白名单） | [LifelongLazyLearner/qu-ai-wei](https://github.com/LifelongLazyLearner/qu-ai-wei) | 可选（替代路线，不并行） |
-| shuorenhua | 中文说人话（场景×强度分级，带冻结评测） | [MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua) | 可选（替代路线，不并行） |
+| human-writing / qu-ai-wei / shuorenhua | 中文替代路线（创作向 / 结构级 / 场景×强度） | 见 registry.json | 可选，**仅用户点名时**加载，默认不路由 |
 
 安装器行为：**已有的跳过（canonical 和别名都认），缺的从上游现场拉取，延后项只报告不安装。**
 
