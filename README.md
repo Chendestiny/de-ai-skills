@@ -49,14 +49,17 @@ npx skills add Chendestiny/de-ai-skills
 | 技能 | 职责 | 上游 | 状态 |
 |---|---|---|---|
 | humanizer-zh-plus | 中文主改写·plus（24 类基座 + 中文原生套路 + 场景档 + 广告法）｜**自研扩展** | [Chendestiny/humanizer-zh-plus](https://github.com/Chendestiny/humanizer-zh-plus) | 必装 |
-| humanizer-zh | 中文改写基座（plus 缺失时的降级位） | [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) | 必装 |
-| humanizer | 英文主改写（35 模式） | [blader/humanizer](https://github.com/blader/humanizer) | 必装 |
+| humanizer-zh | 中文改写基座（plus 缺失时的降级位；2026-09-23 结构重写版） | [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) | 必装 |
+| humanizer | 英文主改写（v5.0.2，26 模式分 A–F 六组） | [blader/humanizer](https://github.com/blader/humanizer) | 必装 |
 | stop-slop | 质检评分门禁 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | 必装 |
 | slop-gauge | 双道门禁机械量表（确定性量化 + diff）｜**自研扩展** | [Chendestiny/slop-gauge](https://github.com/Chendestiny/slop-gauge) | 必装 |
 | nuwa-skill | 文风蒸馏（作者样本） | [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill) | 可选 |
 | taste-skill | UI/前端反 slop | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 可选（别名 design-taste-frontend 视为已装） |
 | de-ai-prompt-enhancer | 源头预防（提示词端） | [gitliuyun/De-AI-Prompt-Enhancer-Writer-Booster-SKILL](https://github.com/gitliuyun/De-AI-Prompt-Enhancer-Writer-Booster-SKILL) | 可选 |
 | chatgpt-comparison-detection | 改前定位参考 | [Hello-SimpleAI/chatgpt-comparison-detection](https://github.com/Hello-SimpleAI/chatgpt-comparison-detection) | 占位延后（上游为学术代码仓，无 SKILL.md） |
+| human-writing | 中文活人感写作（创作向，材料前置） | [KKKKhazix/human-writing](https://github.com/KKKKhazix/human-writing) | 可选（替代路线，不并行） |
+| qu-ai-wei | 中文改写到结构级（优先级树 + 白名单） | [LifelongLazyLearner/qu-ai-wei](https://github.com/LifelongLazyLearner/qu-ai-wei) | 可选（替代路线，不并行） |
+| shuorenhua | 中文说人话（场景×强度分级，带冻结评测） | [MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua) | 可选（替代路线，不并行） |
 
 安装器行为：**已有的跳过（canonical 和别名都认），缺的从上游现场拉取，延后项只报告不安装。**
 

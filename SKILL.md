@@ -1,6 +1,6 @@
 ---
 name: de-ai
-version: 1.2.0
+version: 1.3.0
 display_name: DE-AI 去AI味总入口（de-ai）
 display_name_en: DE-AI Router
 description_zh: 对任意 Agent 说一句"去AI味"，自动跑完标记、一次重写（文风注入）、双道门禁（slop-gauge 机械量化与 stop-slop 五维评分）的完整流水线，机械分低于 55 或五维低于 35/50 自动打回重改。一行命令安装，内置 MIT 核心包兜底，子技能按 registry.json 自动补齐。
@@ -27,6 +27,9 @@ description: 去AI味总入口（路由与组合器）。当用户说"给XX文�
 | taste-skill | design-taste-frontend | 可缺：UI 任务提示安装或用户自选 |
 | de-ai-prompt-enhancer | — | 可缺：跳过源头预防 |
 | chatgpt-comparison-detection | — | deferred，暂不安装不路由 |
+| human-writing | — | 可缺：创作向替代，不路由 |
+| qu-ai-wei | — | 可缺：中文改写替代路线（结构级重排） |
+| shuorenhua | — | 可缺：中文改写替代路线（场景×强度分级） |
 
 缺失时引导执行本项目安装器（或直接代跑）：
 
@@ -59,6 +62,8 @@ Unix:          curl -fsSL https://raw.githubusercontent.com/Chendestiny/de-ai-sk
 | 网页/落地页/UI"去AI味" | `taste-skill`（本地可能叫 design-taste-frontend，同一个） |
 | 还没动笔，要生成初稿 | `de-ai-prompt-enhancer` 先过提示词（源头预防） |
 | 代码注释/commit message | `humanizer`（其 Embedded mode：只返回最终文本） |
+| 要的是"活人感/从头写"而不是改稿 | `human-writing`（先清点材料再写，创作向；不是改稿主刀） |
+| 中文主刀不满意/换一条路线 | `qu-ai-wei`（结构级重组，带优先级树）或 `shuorenhua`（场景×强度，技术文档更保守）——二选一，不与我们主刀串行同跑 |
 
 判定依据是文章主要语言，不是用户提问用的语言。
 
@@ -102,6 +107,7 @@ Unix:          curl -fsSL https://raw.githubusercontent.com/Chendestiny/de-ai-sk
 3. **无样本时**：英文默认清除 em/en dash；中文清除破折号滥用
 4. **stop-slop 只做质检**：其 Core Rules 与主技能冲突时，以主技能为准；Quick Checks 和评分表永远执行
 5. **个性注入看场合**：博客/随笔/观点文注入个性；技术文档/法律/参考类保持中性
+6. **替代改写技能不并行**：human-writing / qu-ai-wei / shuorenhua 是换路线时的整体替代（一次只用一个），不得与 humanizer-zh-plus 串行叠加
 
 ## 输出格式
 

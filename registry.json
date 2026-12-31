@@ -16,7 +16,7 @@
       "license": "present",
       "optional": false,
       "bundled": true,
-      "note": "中文主改写基座（24类AI模式），humanizer-zh-plus 缺失时的降级位"
+      "note": "中文主改写基座，humanizer-zh-plus 缺失时的降级位。上游 2026-09-23 结构重写（31 条带改前/改后/保留三态示例，强调保留事实与作者声音）"
     },
     {
       "canonical": "humanizer-zh-plus",
@@ -39,7 +39,7 @@
       "license": "present",
       "optional": false,
       "bundled": true,
-      "note": "英文主改写：35模式，基于 Wikipedia Signs of AI writing"
+      "note": "英文主改写（仅英文）。上游 v5.0.2：26 模式分 A–F 六组，按强度与频率排序；v5 先定输出模式（成稿/改动/只评审）再保护直接引语与作者声音，保留有意的破折号，改后自查是否变成另一种舞台腔"
     },
     {
       "canonical": "stop-slop",
@@ -104,6 +104,36 @@
       "optional": true,
       "status": "deferred",
       "note": "占位延后：实为HC3学术代码仓库（detect/HC3/linguistic_analysis），无SKILL.md。未来自写包装壳后再启用；启用后仅作改前定位参考，不作为交付判据"
+    },
+    {
+      "canonical": "human-writing",
+      "lane": "zh-rewrite-alt",
+      "repo": "https://github.com/KKKKhazix/human-writing",
+      "skill_path": "human-writing",
+      "aliases": [],
+      "license": "present",
+      "optional": true,
+      "note": "中文独立源头（卡兹克）的创作与改稿技能，侧重材料前置与活人感：先清点材料再动笔，写时盯材料/推进/中文，初稿后清报告腔、模型腔、翻案腔。创作向，非改写主刀"
+    },
+    {
+      "canonical": "qu-ai-wei",
+      "lane": "zh-rewrite-alt",
+      "repo": "https://github.com/LifelongLazyLearner/qu-ai-wei",
+      "skill_path": ".",
+      "aliases": [],
+      "license": "present",
+      "optional": true,
+      "note": "简体中文改写技能（v0.11.0）：重组句子段落与长文结构，清理套话、机械结构、翻译腔；带优先级树（不发明事实>真人停手>语体降级保护>过度消毒反制）、白名单与 modes（semantic/structural/in-place）"
+    },
+    {
+      "canonical": "shuorenhua",
+      "lane": "zh-rewrite-alt",
+      "repo": "https://github.com/MrGeDiao/shuorenhua",
+      "skill_path": ".",
+      "aliases": [],
+      "license": "present",
+      "optional": true,
+      "note": "中文说人话（v2.6.0）：按 4 种主场景（chat/status/docs/public-writing）×3 级强度处理，先锁 protected spans 再按模式改，带 123 条冻结评测（65 需清理/58 本就没问题/7 更好读）"
     }
   ]
 }
